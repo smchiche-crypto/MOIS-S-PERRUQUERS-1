@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>MOISÈS PERRUQUERS | Peluquería en Calafell</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="MOISÈS PERRUQUERS, peluquería profesional en Calafell. Cortes, color, barbería y cuidado del cabello para hombre y mujer." />
+  <style>
+    :root {
+      --primary: #1f3b4d;
+      --secondary: #c89b3c;
+      --light: #f7f7f7;
+      --dark: #111111;
+      --text: #333333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #000000 0%, #1f1f1f 40%, #3b3b3b 100%);
+      color: #ffffff;
+      padding: 1.2rem 8%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      padding: 4.5rem 8%;
+      background: radial-gradient(circle at top left, #333333 0, #000000 45%, #111111 100%);
+      color: #ffffff;
+    }
+
+    .hero-text h1 {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .hero-text h1 span {
+      color: var(--secondary);
+    }
+
+    .hero-text p {
+      max-width: 32rem;
+      margin-bottom: 1.8rem;
+      color: #e0e0e0;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: #000000;
+    }
+
+    .btn-primary:hover {
+      background: #e0b45a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #444444 0, #111111 60%, #000000 100%);
+      border-radius: 1.4rem;
+      padding: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: #e0e0e0;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #cccccc;
+    }
+
+    .hero-meta strong {
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    section {
+      padding: 4rem 8%;
+    }
+
+    .section-title {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-heading {
+      font-size: 1.8rem;
+      margin-bottom: 1.8rem;
+      color: var(--dark);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .service-card {
+      background: var(--light);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid #e3e3e3;
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+    }
+
+    .price {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 0.95rem;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+    }
+
+    .highlight-box {
+      background: var(--light);
+      border-radius: 1rem;
+      padding: 1.4rem;
+      border: 1px solid #e3e3e3;
+      font-size: 0.9rem;
+    }
+
+    .highlight-box ul {
+      margin-top: 0.6rem;
+      padding-left: 1.1rem;
+    }
+
+    .highlight-box li {
+      margin-bottom: 0.3rem;
+    }
+
+    .schedule {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .schedule-table th {
+      text-align: left;
+      font-weight: 500;
+      color: #cccccc;
+    }
+
+    .schedule-table td:last-child {
+      text-align: right;
+    }
+
+    .status-open {
+      color: #7ddc7d;
+      font-weight: 600;
+    }
+
+    .status-closed {
+      color: #ff8a8a;
+      font-weight: 600;
+    }
+
+    .contact-card {
+      background: radial-gradient(circle at top, #333333 0, #111111 60%, #000000 100%);
+      border-radius: 1.4rem;
+      padding: 1.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 0.8rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-item {
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #bbbbbb;
+    }
+
+    .contact-value {
+      color: #ffffff;
+    }
+
+    .map-placeholder {
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border-radius: 0.8rem;
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      font-size: 0.8rem;
+      color: #cccccc;
+    }
+
+    form input,
+    form select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 0.8rem;
+      border-radius: 6px;
+      border: none;
+    }
+
+    form button {
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      background: var(--secondary);
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .reviews {
+      background: #fafafa;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 1.4rem;
+      border: 1px solid #e3e3e3;
+      font-size: 0.9rem;
+    }
+
+    .review-stars {
+      color: #f4b400;
+      margin-bottom: 0.4rem;
+    }
+
+    .review-name {
+      font-weight: 600;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: #000000;
+      color: #aaaaaa;
+      padding: 1.8rem 8%;
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    footer a {
+      color: #dddddd;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--secondary);
+    }
+
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 3.2rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .two-column,
+      .schedule-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section,
+      header,
+      footer {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      .hero-text h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      MOISÈS <span>PERRUQUERS</span>
+    </div>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#horario">Horario</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#opiniones">Opiniones</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1><span>MOISÈS PERRUQUERS</span><br />Calafell, estil i confiança</h1>
+        <p>
+          Peluquería profesional en el corazón de Calafell. Cortes precisos, color cuidado y barbería
+          de detalle para quienes valoran el estilo, la naturalidad y el trato cercano.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">Calafell centre</div>
+          <div class="badge">Hombre · Mujer</div>
+          <div class="badge">Color & Barbería</div>
+          <div class="badge">Atención personalizada</div>
+        </div>
+
+        <div class="btn-group">
+          <a href="https://wa.me/34600000000?text=Hola%20quiero%20pedir%20cita%20en%20MOISÈS%20PERRUQUERS"
+             class="btn-primary" target="_blank">
+             Pedir cita por WhatsApp
+          </a>
+          <a href="#servicios" class="btn-outline">Ver servicios</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div>
+          <h2>Tu peluquería de confianza en Calafell</h2>
+          <p>
+            Más que un corte de pelo: un espacio donde te escuchamos, analizamos tu estilo y
+            cuidamos cada detalle para que salgas con la mejor versión de ti.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <span>Experiencia</span>
+            <strong>+10 años</strong>
+          </div>
+          <div>
+            <span>Valoración media</span>
+            <strong>4,9 ★</strong>
+          </div>
+          <div>
+            <span>Ubicación</span>
+            <strong>Calafell</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="section-title">Servicios</div>
+      <h2 class="section-heading">Cortes, color y barbería con acabado profesional</h2>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-tag">Corte hombre</div>
+          <h3>Corte masculino & barbería</h3>
+          <p>
+            Cortes clásicos y modernos, degradados, arreglos de barba y contornos definidos.
+            Adaptamos el estilo a tu rostro y a tu día a día.
+          </p>
+          <div class="price">Desde 15 €</div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-tag">Corte mujer</div>
+          <h3>Corte y peinado femenino</h3>
+          <p>
+            Cortes con movimiento, capas, melenas largas, flequillos y peinados para ocasiones
+            especiales. Siempre con asesoramiento personalizado.
+          </p>
+          <div class="price">Desde 20 €</div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-tag">Color</div>
+          <h3>Color, mechas y reflejos</h3>
+          <p>
+            Coloración respetuosa con el cabello, mechas, babylights y reflejos naturales.
+            Buscamos el tono que mejor encaja con tu piel y tu estilo.
+          </p>
+          <div class="price">Desde 30 €</div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-tag">Tratamientos</div>
+          <h3>Tratamientos de cuidado</h3>
+          <p>
+            Hidratación profunda, reparación, brillo y tratamientos específicos para cuero cabelludo.
+            Ideal para recuperar la salud del cabello.
+          </p>
+          <div class="price">Desde 18 €</div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-tag">Eventos</div>
+          <h3>Peinados para eventos</h3>
+          <p>
+            Recogidos, ondas, alisados y peinados especiales para bodas, comuniones y celebraciones.
+            Reserva con antelación para asegurar tu cita.
+          </p>
+          <div class="price">Presupuesto a medida</div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-tag">Niños</div>
+          <h3>Corte infantil</h3>
+          <p>
+            Cortes para niños y niñas con paciencia, cuidado y un ambiente tranquilo para que se
+            sientan cómodos.
+          </p>
+          <div class="price">Desde 12 €</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NOSOTROS
